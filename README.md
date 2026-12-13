@@ -16,4 +16,4 @@ anupam
            -ICIMOD=https://www.icimod.org/press-release/kathmandu-choked-on-polluted-air-for-75-of-the-last-90-days/,etc
 #TOOLS & CREDITS - CLAUDE,chatgpt
                 -Data from WHO.
-MY DRIVE=https://drive.google.com/drive/folders/1Yed5NNUjsxqhfHAeqMYknoDgxxsZb6Gu?usp=drive_link
+reccording=https://files.fm/u/6x5xt7gjt5cqvttv
