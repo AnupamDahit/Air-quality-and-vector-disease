@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AeroVector – Research report and AI tools</title>
+<meta name="claude:search" content="AeroVector research and MVP strategy report for Nepal, rebuilt as a web page: air pollution, dengue, health burden, product, architecture, business model and sources, with a live-data snapshot and readings analyzer, an AI photo hazard check and an AI assistant that answers from the report.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e9eeee;--p:#fff;--ink:#10242b;--mute:#587077;--line:#d2dddd;--air:#c9811a;--vec:#14806f;--bad:#b3392f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b171b;--p:#14242a;--ink:#e6f0f0;--mute:#93a9ae;--line:#26393e;--air:#f0b04a;--vec:#3fc7ae;--bad:#ff8277;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b171b;--p:#14242a;--ink:#e6f0f0;--mute:#93a9ae;--line:#26393e;--air:#f0b04a;--vec:#3fc7ae;--bad:#ff8277;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Georgia,"Times New Roman",serif}
+.sans,h1,h2,th,.kick,.foot,.big,button,.tag{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px 14px 50px}
+.sheet{background:var(--p);border:1px solid var(--line);border-radius:6px;padding:26px 28px 18px;margin:0 0 18px;overflow-x:auto}
+.head{display:flex;justify-content:space-between;font:700 .8rem system-ui,sans-serif;color:var(--air);border-bottom:2px solid var(--ink);padding-bottom:7px;margin-bottom:16px}
+.head b{color:var(--ink)}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.08;margin:0 0 6px;letter-spacing:-.02em}
+.dek{color:var(--mute);margin:0 0 18px}
+h2{font-size:1.02rem;margin:20px 0 6px;color:var(--vec)}
+p{margin:0 0 10px;max-width:68ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.kpi{border-left:4px solid var(--air);padding:2px 12px}.kpi.v{border-color:var(--vec)}
+.big{display:block;font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}.kpi span:last-child{font-size:.82rem;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0 12px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{font-size:.78rem;color:var(--mute)}
+.row{display:grid;grid-template-columns:130px 1fr 60px;gap:10px;align-items:center;margin:7px 0;font:.86rem system-ui,sans-serif}
+.tr{background:var(--bg);height:18px;border-radius:4px;overflow:hidden}.fl{height:100%;width:0;background:var(--air);transition:width .9s}.fl.v{background:var(--vec)}.fl.m{background:var(--mute)}
+.row span:last-child{text-align:right;font-weight:700}
+.cap{font:.78rem system-ui,sans-serif;color:var(--mute);margin:12px 0 2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:700px){.two{grid-template-columns:1fr}.sheet{padding:20px 16px 14px}}
+.box{background:var(--bg);border-radius:6px;padding:10px 14px;margin:12px 0}
+.foot{font-size:.72rem;color:var(--mute);border-top:1px solid var(--line);margin-top:18px;padding-top:7px}
+.refs p{font-size:.8rem;margin:0 0 6px;overflow-wrap:anywhere}a{color:var(--vec)}
+button{font:600 .9rem system-ui;cursor:pointer;border:0;border-radius:8px;padding:9px 14px;background:var(--ink);color:var(--bg)}button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible{outline:3px solid var(--vec);outline-offset:2px}
+.drop{position:relative;display:flex;align-items:center;justify-content:center;min-height:170px;border:2px dashed var(--line);border-radius:8px;text-align:center;padding:10px;color:var(--mute);overflow:hidden}
+.drop img{max-width:100%;max-height:260px;display:block;border-radius:6px}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.tag{display:inline-block;padding:3px 11px;border-radius:99px;background:var(--vec);color:#fff;font-weight:700;font-size:.82rem}.tag.a{background:var(--air);color:#1b1200}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:12px}.gal figure{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;font:.76rem system-ui}.gal img{width:100%;height:84px;object-fit:cover;display:block}.gal figcaption{padding:5px 7px}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;margin:10px 0}.m{padding:9px 12px;border-radius:10px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;font:.9rem system-ui}.m.u{align-self:flex-end;background:var(--ink);color:var(--bg)}.m.a{background:var(--bg);border:1px solid var(--line)}
+.ask{display:flex;gap:8px}.ask input{flex:1;min-width:0;font:inherit;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--p);color:var(--ink)}
+.err{color:var(--bad);font:.85rem system-ui;margin-top:8px}
+.fi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}.fi label{font:.78rem system-ui;color:var(--mute);display:flex;flex-direction:column;gap:3px}.fi input,#lcsv{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--p);color:var(--ink);min-width:0}#lcsv{width:100%;min-height:90px;font-size:.85rem}.res{font:.92rem system-ui;margin-top:10px;white-space:pre-wrap}.live{border-top:5px solid var(--air)}.pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bad);margin-right:6px}
+@media(prefers-reduced-motion:reduce){.fl{transition:none}}
+</style></head><body><main>
+<article class="sheet live" id="live"><div class="head"><b>AeroVector</b><span><i class="pulse"></i>LIVE DATA · SNAPSHOT 13 DEC 2026</span></div>
+<h1>Live air and disease signals</h1><p class="dek">Public readings gathered on 13 Dec 2026, then analyzed by rules and AI. This is a snapshot from public pages, not an official feed; ask Claude to refresh it.</p>
+<div class="kpis"><div class="kpi"><span class="big">57.7</span><span>PM2.5 µg/m³ in Kathmandu, 12 Dec 20:45 local (IQAir): 11.5× the WHO annual guideline</span></div><div class="kpi"><span class="big">153</span><span>US AQI on 12 Dec: unhealthy (IQAir)</span></div><div class="kpi v"><span class="big">10.1°C</span><span>Kathmandu temperature, 13 Dec (Kathmandu Post)</span></div></div>
+<div class="cap">Recent Kathmandu PM2.5 (µg/m³) against the WHO 24-hour guideline of 15. Mixed sources: IQAir (4, 11, 12 Dec), aqi.in (5 Dec), AccuWeather (10 Dec).</div>
+<div class="bars" data-max="70" data-rows="WHO 24-hour|15|m;4 Dec|52.5|;5 Dec|53|;10 Dec|48|;11 Dec|58.7|;12 Dec|57.7|"></div>
+<p class="cap">The Kathmandu Post reported that Friday’s PM2.5 reading was 21.8 times the WHO 24-hour guideline and that cold weather and polluted air are driving more respiratory illness. Sources disagree on exact values because sensors, locations and times differ.</p>
+<h2>Analyze your own readings</h2><p>Enter what you measure or read today. The rules run instantly; the AI then explains them.</p>
+<div class="fi"><label>PM2.5 (µg/m³)<input id="lpm" type="number" step="0.1" value="57.7"></label><label>Temperature (°C)<input id="ltemp" type="number" step="0.1" value="10.1"></label><label>Humidity (%)<input id="lhum" type="number" placeholder="e.g. 70"></label><label>Rain, last 7 days (mm)<input id="lrain" type="number" placeholder="e.g. 0"></label><label>Stored water at home<input id="lwater" type="checkbox" style="width:22px;height:22px"></label></div>
+<p><button id="lcalc">Analyze readings</button> <button id="lai" class="alt">Explain with AI</button></p>
+<div class="res" id="lout" aria-live="polite"></div><div class="res" id="laiout" aria-live="polite"></div><div class="err" id="laerr" role="alert"></div>
+<h2>Analyze a series</h2><p>Paste daily PM2.5 values, one per line, as <i>date,value</i> or just the value.</p>
+<textarea id="lcsv" aria-label="PM2.5 series" placeholder="2026-12-10,48&#10;2026-12-11,58.7&#10;2026-12-12,57.7"></textarea>
+<p><button id="lcsvgo" class="alt">Analyze series</button></p><div class="res" id="lcsvout" aria-live="polite"></div>
+<div class="foot">Dengue suitability is a transparent rule of thumb, not a validated model and not an infection probability. PM2.5 categories follow US EPA bands. Not medical advice.</div></article>
+<div id="rep">
+
+<article class="sheet" id="s1"><div class="head"><b>AeroVector</b><span>01 / EXECUTIVE BRIEF</span></div>
+<h1>The climate-health challenge</h1><p class="dek">A research-grounded problem statement and a realistic zero-hardware web MVP.</p>
+<div class="kpis"><div class="kpi"><span class="big">26,000</span><span>Annual premature deaths attributed to air pollution [1]</span></div><div class="kpi"><span class="big">3.4 yrs</span><span>Average life expectancy lost [1]</span></div><div class="kpi"><span class="big">&gt;6%</span><span>Annual economic burden relative to GDP [1]</span></div></div>
+<h2>Problem</h2><p>Nepal faces a persistent air pollution burden and recurring dengue outbreaks. In Kathmandu Valley, winter stagnation and local emissions worsen exposure, while temperature, rainfall and water storage can influence mosquito breeding. The two hazards share environmental drivers but are not the same disease mechanism. [1,4,5,10]</p>
+<h2>Proposed solution</h2><p>AeroVector connects public air-quality and weather data, disease surveillance, evidence-based guidance and voluntary citizen reports in one browser-based platform. Citizens access it free without login; authorized institutions access aggregate analytics, hazard review and reports.</p>
+<h2>MVP outcome</h2><p>A functional dashboard, map, exposure planner, environmental suitability indicator, cited RAG assistant and photo reporting flow. Institutional tools use the same reviewed data. The five-hour implementation budget excludes trained ward-level models and clinical diagnosis.</p>
+<h2>Research method</h2><p>Desk research checked the user-supplied figures against official and academic publications. The report distinguishes confirmed evidence, unverified claims and proposed capabilities. No live ingestion pipeline, field survey or trained ML model was run for this report.</p>
+<div class="foot">RESEARCH &amp; MVP STRATEGY / 12 DEC 2026 · 01</div></article>
+
+<article class="sheet" id="s2"><div class="head"><b>AeroVector</b><span>02 / AIR POLLUTION</span></div>
+<h1>The scale of exposure</h1><p class="dek">Nepal’s leading risk factor for death and disability, according to the World Bank [1].</p>
+<table><tr><th>Indicator</th><th>Evidence</th><th>Interpretation</th></tr>
+<tr><td>Premature deaths</td><td>~26,000/year</td><td>Estimated attributable mortality, not counted death certificates.</td></tr>
+<tr><td>Life expectancy</td><td>3.4 years lost</td><td>Population-level estimate.</td></tr>
+<tr><td>Economic burden</td><td>&gt;6% of GDP/year</td><td>Equivalent health and productivity burden.</td></tr>
+<tr><td>Annual PM2.5 (µg/m³)</td><td>37 Kathmandu; 39 Terai</td><td>7.4x and 7.8x the WHO annual guideline of 5 µg/m³. [2,3]</td></tr></table>
+<div class="cap">Annual PM2.5 concentration (µg/m³)</div><div class="bars" data-max="40" data-rows="WHO guideline|5|m;Kathmandu Valley|37|;Terai|39|"></div>
+<h2>Acute episodes</h2><p>On 3 April 2025, ICIMOD reported 24-hour AQI readings of 365 in Bhaktapur, 273 at Shankapark and 248 at Ratnapark. AQI is an index, not a PM2.5 concentration. These episodes illustrate the need to communicate both short-term exposure and longer-term burden. [12]</p>
+<h2>Why winter matters</h2><p>Kathmandu’s valley topography, weak ventilation, stable cold-air layers and dry conditions can reduce pollutant dispersion. Rainfall can remove airborne particles, while dry periods allow pollutants to persist. Local emissions remain the primary actionable source; climate is a contributing condition, not the sole cause.</p>
+<div class="foot">RESEARCH &amp; MVP STRATEGY / 12 DEC 2026 · 02</div></article>
+
+<article class="sheet" id="s3"><div class="head"><b>AeroVector</b><span>03 / CLIMATE &amp; SOURCES</span></div>
+<h1>Why pollution accumulates</h1><p class="dek">Evidence on seasonal meteorology and the sources that can be investigated.</p>
+<div class="kpis"><div class="kpi"><span class="big">20.6%</span><span>Normal winter rainfall received, 2024–25 [4]</span></div><div class="kpi"><span class="big">49 / 126</span><span>Stations with zero winter precipitation [4]</span></div><div class="kpi"><span class="big">15.64°C</span><span>2025 national average minimum; highest since 1981 [4]</span></div></div>
+<div class="cap">Winter elemental carbon source apportionment — historical Bode/Kathmandu study, winter 2012–13; not current citywide PM2.5 shares. [5]</div>
+<div class="bars" data-max="45" data-rows="Brick kilns|40|%;Motor vehicles|37|%;Biomass / garbage|22|%;Soil dust|1|%"></div>
+<h2>Interpretation</h2><p>The study also attributed organic carbon to motor vehicles (47%), biomass/garbage burning (32%) and soil dust (13%). These are distinct pollutant fractions and cannot be summed with elemental-carbon shares or interpreted as current total emissions. Industrial sources, dust, wildfire smoke and transboundary transport also merit investigation.</p>
+<h2>Actionable gap</h2><p>Citizens can report visible smoke, waste burning, dust or potential breeding sites; a municipal reviewer can prioritize investigation. A photograph cannot quantify PM2.5, prove a violation or establish who caused an ambient pollution episode.</p>
+<div class="foot">RESEARCH &amp; MVP STRATEGY / 12 DEC 2026 · 03</div></article>
+
+<article class="sheet" id="s4"><div class="head"><b>AeroVector</b><span>04 / VECTOR-BORNE DISEASE</span></div>
+<h1>Dengue is no longer sporadic</h1><p class="dek">Official fiscal-year surveillance totals reveal repeated high-burden seasons. [6,7]</p>
+<div class="cap">Reported dengue cases in Nepal</div><div class="bars v" data-max="60000" data-rows="2079/80|56338|;2080/81|48883|;2081/82|54350|"></div>
+<table><tr><th>FY 2081/82</th><th>Reported cases</th><th>Share of national total</th></tr><tr><td>Bagmati</td><td>23,969</td><td>44.1%</td></tr><tr><td>Gandaki</td><td>11,086</td><td>20.4%</td></tr><tr><td>Koshi</td><td>6,863</td><td>12.6%</td></tr><tr><td>Other provinces</td><td>12,432</td><td>22.9%</td></tr></table>
+<h2>Climate pathway</h2><p>Warmth and humidity can support mosquito survival; rainfall and water storage may create breeding habitat. Temperature affects viral development in mosquitoes, but transmission also depends on vector density, immunity, mobility, control measures and reporting. Weather alone cannot establish infection probability. [10]</p>
+<h2>Geographic spread</h2><p>EDCD figures reported on 20 August 2026 recorded 2,844 cases in 74 districts from 1 January to 15 August. The 2022 calendar-year outbreak reported 54,784 cases and 88 deaths; calendar counts must not be mixed with fiscal-year totals. [7,13]</p>
+<div class="foot">RESEARCH &amp; MVP STRATEGY / 12 DEC 2026 · 04</div></article>
+
+<article class="sheet" id="s5"><div class="head"><b>AeroVector</b><span>05 / HEALTH BURDEN</span></div>
+<h1>Respiratory illness &amp; dengue</h1><p class="dek">Environmental exposure can aggravate disease, while infections have distinct causes.</p>
+<div class="kpis"><div class="kpi v"><span class="big">1,399</span><span>Influenza-like illness (ILI) reports</span></div><div class="kpi v"><span class="big">412</span><span>Severe acute respiratory infection (SARI) reports</span></div></div>
+<p class="cap">EDCD epidemiological week 49 (30 Nov–6 Dec 2026), published 10 Dec 2026. These are reported surveillance cases, not all national infections. EWARS identifies 134 sentinel hospitals. [8,9]</p>
+<table><tr><th>Condition</th><th>Environmental relationship / clinical context</th></tr>
+<tr><td>Dengue</td><td>Mosquito-borne viral disease. Fever, headache, aches and rash can occur; severe warning signs require urgent care.</td></tr>
+<tr><td>ILI / seasonal viral illness</td><td>Infectious syndromes; winter conditions and pollution can worsen respiratory vulnerability.</td></tr>
+<tr><td>Bronchitis / COPD</td><td>Particulates and gaseous pollutants can irritate airways and exacerbate existing disease.</td></tr>
+<tr><td>Rhinitis / common cold</td><td>Pollution-related irritation and viral symptoms can overlap; environment alone cannot diagnose the cause.</td></tr></table>
+<h2>Mortality context</h2><p>WHO’s 2023 estimates put COPD at 79.3 deaths per 100,000 across both sexes, ahead of other listed causes; 88.3 is the female estimate. The Kathmandu Post reported over 300 daily respiratory outpatients at a major hospital in November 2025, not a confirmed December 2026 valley-wide figure. [11,14]</p>
+<div class="box"><b class="sans">Safety principle</b><p>AeroVector provides prevention guidance and refers urgent symptoms to medical care. It will not distinguish illnesses using an AQI score, prescribe tests or promote a paid service during an emergency.</p></div>
+<div class="foot">RESEARCH &amp; MVP STRATEGY / 12 DEC 2026 · 05</div></article>
+
+
+
+<article class="sheet refs" id="s11"><div class="head"><b>AeroVector</b><span>06 / REFERENCES</span></div>
+<h1>Source bibliography</h1><p class="dek">Numbered references used throughout the research report. Links lead to the original publications or documentation.</p>
+<div id="refs"></div>
+<div class="foot">RESEARCH &amp; MVP STRATEGY / 12 DEC 2026 · 11–12</div></article>
+<article class="sheet" id="s13"><div class="head"><b>AeroVector</b><span>13 / PREVENTION GUIDE</span></div>
+<h1>Health and prevention guide</h1><p class="dek">General public-health guidance, not taken from the report. It is added so the assistant can answer everyday questions instantly, even offline. It is not medical advice.</p>
+<h2>Air pollution</h2><ul>
+<li>The WHO guideline for PM2.5 is 15 µg/m³ over 24 hours and 5 µg/m³ as an annual average.</li>
+<li>US EPA PM2.5 categories: good up to 9 µg/m³, moderate up to 35.4, unhealthy for sensitive groups up to 55.4, unhealthy up to 125.4, and very unhealthy up to 225.4.</li>
+<li>AQI is an index from 0 to 500 that turns pollutant levels into a colour-coded health category, while PM2.5 is a concentration measured in µg/m³.</li>
+<li>On unhealthy air days, avoid heavy outdoor exercise, especially near traffic, brick kilns and burning waste, and choose indoor activity instead.</li>
+<li>Which mask protects against air pollution: a well-fitted N95, KN95 or FFP2 respirator filters fine PM2.5 particles, while cloth and surgical masks filter far less.</li>
+<li>A pollution mask only works if it seals against the face, so check that there are no gaps at the nose and cheeks.</li>
+<li>Children, older adults, pregnant women and people with asthma, COPD or heart disease should take extra care when PM2.5 is high.</li>
+<li>Indoor air tip: keep windows closed when outdoor smoke and pollution are at their worst, and open them when the outdoor reading improves.</li>
+<li>An air purifier with a HEPA filter can lower indoor PM2.5 if it suits the room size and its filter is changed on schedule.</li>
+<li>Do not burn garbage, leaves or plastic, because the smoke adds fine particles and toxic gases to neighbourhood air.</li>
+<li>Smoke from indoor wood or biomass cooking and heating fires harms the lungs, so use a chimney, ventilation or cleaner fuels where possible.</li>
+<li>Best time to exercise outdoors: check the latest PM2.5 reading first, because in winter the air is often worse on cold mornings and evenings than in the afternoon.</li>
+<li>Symptoms of pollution exposure include coughing, throat and eye irritation, wheezing and shortness of breath, and they can overlap with colds and flu.</li>
+<li>Seek medical care for breathing difficulty, chest pain, wheezing that does not settle, or blue lips after pollution exposure.</li>
+</ul>
+<h2>Dengue and mosquitoes</h2><ul>
+<li>Dengue is a viral disease spread by Aedes mosquitoes, mainly Aedes aegypti, and it does not pass directly from person to person.</li>
+<li>Dengue mosquitoes bite mostly during the day, with peaks in the early morning and late afternoon, so protection is needed in daytime.</li>
+<li>Dengue symptoms typically begin 4 to 10 days after the bite and include sudden high fever, severe headache, pain behind the eyes, muscle and joint pain, nausea and rash.</li>
+<li>Dengue warning signs that need urgent hospital care include severe abdominal pain, persistent vomiting, bleeding from the gums or nose, blood in vomit or stool, rapid breathing and extreme tiredness, usually around the time the fever falls.</li>
+<li>Dengue care at home: rest, drink plenty of fluids and use paracetamol for fever and pain; avoid aspirin and ibuprofen-type medicines because they can raise bleeding risk.</li>
+<li>If you suspect dengue, see a doctor or health post promptly for a test and monitoring, and do not treat it with antibiotics.</li>
+<li>To prevent dengue, empty, scrub or cover buckets, tanks, plant saucers, old tyres and coolers at least once a week, because Aedes mosquitoes breed in standing water.</li>
+<li>Dengue breeding sites include flower vases, rooftop tanks, discarded containers, blocked drains and tyres, and the mosquito often prefers clean standing water.</li>
+<li>Prevent mosquito bites with long sleeves and trousers, repellent containing DEET, picaridin or IR3535, window screens and nets, especially for young children and daytime sleepers.</li>
+<li>Dengue risk usually rises with warm, humid, rainy weather because mosquitoes breed faster, while cold winter weather in Kathmandu usually lowers mosquito activity.</li>
+<li>Dengue vaccines exist but are recommended only in specific situations, so ask a doctor or the national health authority whether one applies to you.</li>
+<li>Dengue symptoms overlap with other fevers such as flu, so a test is needed to know the cause.</li>
+</ul>
+<h2>Breathing and infections</h2><ul>
+<li>Asthma and COPD patients should keep reliever inhalers handy on polluted days, follow their doctor’s action plan and avoid outdoor exertion when PM2.5 is high.</li>
+<li>Influenza-like illness (ILI) generally means fever with cough or sore throat, and severe acute respiratory infection (SARI) means a severe respiratory illness that usually needs hospital care.</li>
+<li>Reduce the spread of respiratory infections by washing hands, covering coughs, staying home when sick and getting a seasonal flu vaccine where recommended.</li>
+<li>Smoking and second-hand smoke worsen COPD and lung damage, and stopping smoking is one of the most effective ways to protect the lungs.</li>
+</ul>
+<h2>Reporting hazards</h2><ul>
+<li>To report a hazard, photograph visible smoke, waste burning, dust or standing water, note the place and time, and share it with the ward or municipal office.</li>
+<li>When photographing standing water for mosquito risk, include containers, tyres and drains in the frame and note whether the water has been there more than a week.</li>
+<li>AeroVector gives prevention guidance only and cannot diagnose illness, so see a doctor for symptoms and go to the nearest hospital in an emergency.</li>
+</ul>
+<div class="foot">RESEARCH &amp; MVP STRATEGY / 12 DEC 2026 · 13</div></article>
+</div>
+
+<article class="sheet" id="ai"><div class="head"><b>AeroVector AI</b><span>LIVE TOOLS</span></div>
+<h1>Try the AI</h1><p class="dek">The vision engine and the cited assistant from sections 06 and 07, working on the report’s own content.</p>
+<div class="two"><div><h2>Photo hazard check</h2>
+<label class="drop" id="drop"><span id="dt"><b>Choose or take a photo</b><br>smoke, waste burning, dust or standing water</span><img id="prev" alt="Your uploaded photo" hidden><input type="file" id="file" accept="image/*"></label>
+<p style="margin-top:10px"><button id="go" disabled>Analyze with AI</button></p><div id="pres" class="sans" aria-live="polite"></div><div class="err" id="perr" role="alert"></div></div>
+<div><h2>Ask the report</h2><div id="chips" style="display:flex;flex-wrap:wrap;gap:6px"></div><div class="chat" id="chat" aria-live="polite"></div>
+<div class="ask"><input id="q" placeholder="Ask about air or dengue" aria-label="Your question"><button id="send">Ask</button></div><div class="err" id="cerr" role="alert"></div></div></div>
+<div class="gal" id="gal"></div>
+<div class="foot">AI output is guidance, not diagnosis. Photos cannot measure PM2.5 or prove who caused pollution.</div></article>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+document.querySelectorAll(".bars").forEach(b=>{const mx=+b.dataset.max,v=b.classList.contains("v");
+ b.dataset.rows.split(";").forEach(r=>{const[l,n,f]=r.split("|");const d=document.createElement("div");d.className="row";
+ d.innerHTML='<span></span><div class="tr"><div class="fl"></div></div><span></span>';d.children[0].textContent=l;
+ d.children[2].textContent=f==="%"?n+"%":(+n).toLocaleString("en-US");const x=d.querySelector(".fl");x.classList.add(f==="m"?"m":v?"v":"a");b.appendChild(d);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>x.style.width=(n/mx*100)+"%"))})});
+const R=[["World Bank (17 Jun 2025). Air Pollution Is the Number One Health Risk Factor in Nepal.","https://www.worldbank.org/en/news/press-release/2025/06/17/air-pollution-is-the-number-one-health-risk-factor-in-nepal"],["World Bank (2025). Towards Clean Air in Nepal: Benefits, Pollution Sources, and Solutions. ICIMOD repository.","https://lib.icimod.org/records/gsda8-hx218"],["WHO (2021). Global air quality guidelines; annual PM2.5 guideline.","https://www.who.int/publications/i/item/9789240034228"],["DHM. State of the Climate of Nepal 2025, pp. 3, 7–11.","https://dhm.gov.np/uploads/dhm/climateService/1777360855_cde386661a4216e39437.pdf"],["Kim et al. (2015). Source apportionment of PM10 mass and particulate carbon in the Kathmandu Valley, Nepal. Atmospheric Environment.","https://www.sciencedirect.com/science/article/pii/S1352231015304982"],["DoHS (24 Nov 2025). Health Factsheet 2025, dengue case counts, p. 66.","https://hmis.gov.np/media/58/DoHS_Health-Factsheet---24-Nov-2025-Final.pdf"],["DoHS. Annual Health Report 2080/81, section 10.1.3.","https://hmis.gov.np/media/40/Annual-Health-Report-208081_compressed.pdf"],["EDCD (10 Dec 2026). Surveillance Bulletin Week 49, 2026.","https://www.edcd.gov.np/news/surveillance-bulletin-week-49-2026"],["EDCD. Surveillance of Communicable Disease Program (EWARS).","https://edcd.gov.np/index.php/section/surveillance-of-communicable-disease-program"],["WHO (21 Aug 2025). Dengue fact sheet.","https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"],["WHO. Global Health Observatory: Nepal, leading causes of death, 2023.","https://www.who.int/data/gho/data/countries/country-details/GHO/nepal"],["ICIMOD (Apr 2025). Kathmandu choked on polluted air for 75 of the last 90 days.","https://www.icimod.org/press-release/kathmandu-choked-on-polluted-air-for-75-of-the-last-90-days/"],["The Himalayan Times (20 Aug 2026). Dengue cases reported from 74 districts.","https://thehimalayantimes.com/ampArticle/1039920"],["The Kathmandu Post (26 Nov 2025). Early winter chill fuels respiratory cases.","https://kathmandupost.com/health/2025/11/26/early-winter-chill-fuels-surge-in-respiratory-illnesses"],["Open-Meteo. Air Quality API documentation (CAMS global grid); Terms.","https://open-meteo.com/en/docs/air-quality-api"],["Open-Meteo. Terms of use (non-commercial free API).","https://open-meteo.com/en/terms"],["OpenAQ. API documentation and terms.","https://docs.openaq.org/about/terms"],["EDCD. EWARS weekly bulletin archive.","https://ewars.edcd.gov.np/webbulletin/"],["NASA FIRMS. Active fire data service (proposed additional source).","https://firms.modaps.eosdis.nasa.gov/"],["World Bank (11 Mar 2026). Nepal Clean Air and Prosperity Project.","https://www.worldbank.org/en/news/press-release/2026/03/11/world-bank-supports-nepal-s-clean-air-and-prosperity-project-to-reduce-air-pollutio"]];
+R.forEach(([t,u],i)=>{const p=document.createElement("p");p.append("["+(i+1)+"] "+t+" ");const a=document.createElement("a");a.href=u;a.textContent=u;a.target="_blank";a.rel="noopener";p.appendChild(a);$("refs").appendChild(p)});
+const FACTS=()=>Array.from(document.querySelectorAll("#rep .sheet")).map(s=>s.innerText).join("\n").slice(0,16000);
+const AI_ENDPOINT=""; // paste your proxy URL here (see worker.js) to make AI work outside Claude
+function mkProxy(){const call=async(prompt,o)=>{const body={prompt};if(o&&o.images&&o.images[0])body.image=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(o.images[0])});let r;try{r=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})}catch(e){throw{code:"network"}}if(r.status===429)throw{code:"rate_limited"};if(!r.ok)throw{code:"error"};const d=await r.json();if(o&&o.onText)o.onText({text:d.text});return d.text};const s=async(p,o)=>({text:await call(Array.isArray(p)?p[p.length-1].content:p,o)});s.json=async(p,o)=>JSON.parse((await call(p,o)).replace(/```json|```/g,"").trim());return s}
+(async()=>{try{const g="latitude=27.7172&longitude=85.324";const[a,w]=await Promise.all([fetch("https://air-quality-api.open-meteo.com/v1/air-quality?"+g+"&current=pm2_5,us_aqi").then(r=>r.json()),fetch("https://api.open-meteo.com/v1/forecast?"+g+"&current=temperature_2m,relative_humidity_2m&daily=precipitation_sum&past_days=7&forecast_days=1").then(r=>r.json())]);$("lpm").value=a.current.pm2_5;$("ltemp").value=w.current.temperature_2m;$("lhum").value=w.current.relative_humidity_2m;$("lrain").value=Math.round(w.daily.precipitation_sum.reduce((x,y)=>x+(y||0),0));document.querySelector("#live .dek").textContent="Live from Open-Meteo, "+a.current.time.replace("T"," ")+" (model grid about 45 km, not ward level; free tier is non-commercial). The readings below were filled in automatically.";$("lcalc").click()}catch(e){}})();
+function mkLocal(){const S=[];document.querySelectorAll("#rep .sheet").forEach(s=>{const h=s.querySelector("h1").textContent;s.innerText.split(/\n+|(?<=[.!?])\s+/).forEach(t=>{t=t.trim();if(t.length>40&&t.length<400)S.push([h,t])})});const SYN={avoid:"prevent",protect:"prevent",stop:"prevent",reduc:"prevent",respirator:"mask",n95:"mask",bite:"mosquito",bug:"mosquito",pollution:"air",smog:"smoke",haze:"smoke",kid:"child",children:"child",baby:"child",pregnan:"pregnant"};const tok=t=>(t.toLowerCase().match(/[a-z0-9µ%]+(?:\.[0-9]+)?/g)||[]).map(w=>{if(w.length>4)w=w.replace(/(ing|es|ed|s)$/,"");return SYN[w]||w});const stop=new Set("the a an of in is are and to for on with what why how which does do can it this that be by as at from or should would need get i my me you there if when i'm am".split(" "));const df={};S.forEach(([,t])=>new Set(tok(t)).forEach(w=>df[w]=(df[w]||0)+1));
+const s=async p=>{p=Array.isArray(p)?p[p.length-1].content:p;if(p.includes("User readings"))return{text:"Offline mode (no AI connected). "+last+" Connect an AI to get a written explanation."};const m=p.match(/Question: ([\s\S]*)$/);if(!m)return{text:"Offline mode answers questions about the report."};const q=tok(m[1]).filter(w=>!stop.has(w));const r=S.map(([h,t])=>{const tw=new Set(tok(t));let x=0;q.forEach(w=>{if(tw.has(w))x+=Math.log(1+S.length/(df[w]||1))});return[x,h,t]}).sort((a,b)=>b[0]-a[0]).slice(0,2).filter(a=>a[0]>0);return{text:r.length?"From the report (offline search, no AI):\n\n"+r.map(a=>a[2]+" ["+a[1]+"]").join("\n\n"):"The report does not say."}};s.json=async()=>{throw{code:"nolocal"}};return s}
+let VIS=false;const RDY={};const FE="Xenova/all-MiniLM-L6-v2",CL="Xenova/clip-vit-base-patch32";
+const st=t=>{const e=$("aist");if(e)e.textContent=t;if(VIS)$("pres").textContent=t};
+function initIndep(){const e=document.createElement("p");e.id="aist";e.className="cap";$("gal").before(e);const b=document.createElement("button");b.className="alt";b.textContent="Turn on smart AI (one-time download, about 115 MB)";b.onclick=()=>{b.remove();warm()};e.textContent="Running fully on its own: instant report search and rule-based analysis work now. The photo check needs the smart AI. ";e.appendChild(b)}
+let WARM=false;function warm(){if(WARM)return;WARM=true;if(!$("aist")){const e=document.createElement("p");e.id="aist";e.className="cap";$("gal").before(e)}st("Preparing on-device AI…");pipe("feature-extraction",FE).then(()=>{RDY.fe=1;st("Smart search ready. Loading the photo model…");return pipe("zero-shot-image-classification",CL)}).then(()=>{RDY.cl=1;st("On-device AI ready.")}).catch(()=>st("On-device AI could not load; keyword search still works."))}
+let TF=null;const PL={};
+async function pipe(task,model){if(!PL[model])PL[model]=(async()=>{if(!TF)TF=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1/+esm");return TF.pipeline(task,model,{progress_callback:d=>{if(d.status==="progress"&&d.progress!=null)st("Downloading AI model… "+Math.round(d.progress)+"%")}})})().catch(e=>{delete PL[model];throw e});return PL[model]}
+const CATS=[["smoke","a photo of smoke or haze polluting the air"],["waste_burning","a photo of burning garbage or waste"],["dust","a photo of a dusty road or construction dust"],["stagnant_water","a photo of stagnant water, a puddle or an open water container"],["vehicle_emissions","a photo of vehicle exhaust fumes"],["none","a photo of a clear, clean outdoor scene"]];
+const INFO={smoke:["The image looks like smoke or haze in the air.","Note the time and place and report it to the ward or municipal office."],waste_burning:["The image looks like burning waste or garbage.","Report the location to the municipality; stay upwind and avoid breathing the smoke."],dust:["The image looks like a dusty road or site.","Report heavy dust to the ward office; wear a mask nearby."],stagnant_water:["The image looks like standing water, a possible mosquito breeding site.","Empty, cover or clean containers weekly; report large pools to the ward office."],vehicle_emissions:["The image looks like vehicle exhaust.","Note the vehicle and place and report heavy smoke to the traffic or emissions office."],none:["No clear hazard is visible.","No action needed; try a clearer, closer photo if you expected a hazard."]};
+function mkBrowser(){const loc=mkLocal();let S=null,E=null;
+const s=async(p,o)=>{p=Array.isArray(p)?p[p.length-1].content:p;const m=p.match(/Question: ([\s\S]*)$/);if(!m)return loc(p,o);
+ try{if(!RDY.fe)return loc(p,o);if(!S){S=[];document.querySelectorAll("#rep .sheet").forEach(x=>{const h=x.querySelector("h1").textContent;x.innerText.split(/\n+|(?<=[.!?])\s+/).forEach(t=>{t=t.trim();if(t.length>40&&t.length<400)S.push([h,t])})})}
+ if(o&&o.onText&&!E)o.onText({text:"Loading the on-device search model (first time only, about 25 MB)…"});
+ const fe=await pipe("feature-extraction","Xenova/all-MiniLM-L6-v2");
+ if(!E)E=(await fe(S.map(x=>x[1]),{pooling:"mean",normalize:true})).tolist();
+ const q=(await fe([m[1]],{pooling:"mean",normalize:true})).tolist()[0];
+ const r=E.map((v,i)=>[v.reduce((a,b,j)=>a+b*q[j],0),i]).sort((a,b)=>b[0]-a[0]).slice(0,2).filter(a=>a[0]>.25);
+ return{text:r.length?"From the report (on-device search, no server):\n\n"+r.map(a=>S[a[1]][1]+" ["+S[a[1]][0]+"]").join("\n\n"):"The report does not say."}}
+ catch(e){return loc(p,o)}};
+s.json=async(p,o)=>{try{if(!RDY.cl){if(!WARM)throw{code:"nolocal"};VIS=true;st("Loading the on-device vision model…")}
+ const clf=await pipe("zero-shot-image-classification","Xenova/clip-vit-base-patch32");VIS=false;RDY.cl=1;const u=URL.createObjectURL(o.images[0]);const r=await clf(u,CATS.map(c=>c[1]));URL.revokeObjectURL(u);
+ const k=CATS.find(c=>c[1]===r[0].label)[0];return{category:k,confidence:Math.round(r[0].score*100),observations:INFO[k][0],action:INFO[k][1],limits:"On-device guess from a general image model; it cannot measure PM2.5 or prove who caused pollution."}}catch(e){VIS=false;throw{code:"nolocal"}}};
+return s}
+let sample=null,REAL=false;(async()=>{try{sample=await claude.use("sample")}catch(e){}REAL=!!sample||!!AI_ENDPOINT;if(!REAL)initIndep()})();
+async function need(el){if(!sample){try{sample=await claude.use("sample")}catch(e){}}if(!sample)sample=AI_ENDPOINT?mkProxy():mkBrowser();if(!sample){el.textContent="AI is not connected. Open this page inside Claude, or set AI_ENDPOINT in the page code.";return false}el.textContent="";return true}
+function why(e,el){el.textContent=e&&e.code==="not_granted"?"AI access was declined. Reload and allow it.":e&&e.code==="nolocal"?"Photo check needs the smart on-device AI. Press “Turn on smart AI” under the photo tool, wait for it to finish, then try again.":e&&e.code==="rate_limited"?"Too many requests. Wait a minute and retry.":"The AI could not finish. Try again."}
+let blob=null,url=null;
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("perr").textContent="";try{const bm=await createImageBitmap(f),s=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));url=URL.createObjectURL(blob);$("prev").src=url;$("prev").hidden=false;$("dt").hidden=true;$("go").disabled=false;$("pres").textContent=""}catch(x){$("perr").textContent="That file could not be read as an image."}};
+const L={smoke:"Smoke or haze",waste_burning:"Waste burning",dust:"Dust",stagnant_water:"Standing water (possible mosquito site)",vehicle_emissions:"Vehicle emissions",none:"No clear hazard",other:"Other"};
+$("go").onclick=async()=>{if(!blob||!await need($("perr")))return;$("go").disabled=true;$("pres").textContent="AI is looking at your photo…";
+ try{const r=await sample.json('You review citizen photos for an air-quality and dengue hazard app in Nepal. Describe only what is visible. Reply with ONLY JSON: {"category":"smoke|waste_burning|dust|stagnant_water|vehicle_emissions|none|other","confidence":0-100,"observations":"one short sentence","action":"one practical next step","limits":"one sentence on what the photo cannot prove"}. Never estimate PM2.5, name a culprit or diagnose illness.',{images:[blob],modelTier:"quick",cache:false});
+ const k=L[r.category]?r.category:"other",cf=Math.max(0,Math.min(100,+r.confidence||0)),o=$("pres");o.textContent="";
+ const t=document.createElement("span");t.className="tag"+(k==="stagnant_water"||k==="none"?"":" a");t.textContent=L[k]+" · "+cf+"%";o.appendChild(t);
+ [r.observations,"Next step: "+r.action,r.limits].forEach(x=>{const p=document.createElement("p");p.style.margin="8px 0 0";p.textContent=x||"";o.appendChild(p)});
+ const fg=document.createElement("figure"),im=document.createElement("img"),cp=document.createElement("figcaption");im.src=url;im.alt="Analyzed photo";cp.textContent=L[k]+" · "+cf+"%";fg.append(im,cp);$("gal").prepend(fg);
+ }catch(e){$("pres").textContent="";why(e,$("perr"))}finally{$("go").disabled=false}};
+const SNAP="Public snapshot, 13 Dec 2026 (not an official feed): Kathmandu PM2.5 in ug/m3: 4 Dec 52.5, 5 Dec 53, 10 Dec 48, 11 Dec 58.7, 12 Dec 57.7 (IQAir, aqi.in, AccuWeather; mixed sources). US AQI 153 on 12 Dec. Temperature 10.1C on 13 Dec. Kathmandu Post: Friday PM2.5 was 21.8x the WHO 24-hour guideline; respiratory illness rising in cold weather. Report: ILI 1,399 and SARI 412 in EDCD week 49; dengue 54,350 in FY 2081/82.";
+const cat=p=>p<=9?"Good":p<=35.4?"Moderate":p<=55.4?"Unhealthy for sensitive groups":p<=125.4?"Unhealthy":p<=225.4?"Very unhealthy":"Hazardous";
+const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:v};
+function suit(t,h,r,w){const T=t==null?0:t<=15?0:t<20?(t-15)/5*.6:t<=30?1:t<=35?(35-t)/5:0,H=h==null?0:h>=70?1:h>=50?(h-50)/20:0,R=r==null?0:Math.min(r/50,1);const s=Math.round(T*40+H*25+R*15+(w?20:0));return[s,s<25?"Low":s<55?"Moderate":"High"]}
+let last="";
+$("lcalc").onclick=()=>{const p=num("lpm");if(p==null||p<0){$("lout").textContent="Enter a PM2.5 value to analyze.";return}
+ const t=num("ltemp"),h=num("lhum"),r=num("lrain"),w=$("lwater").checked,c=cat(p),[s,l]=suit(t,h,r,w);
+ const adv=p<=35.4?"Outdoor activity is generally fine.":p<=55.4?"Sensitive people (children, older adults, heart or lung conditions) should shorten outdoor exertion and consider a mask.":"Limit outdoor exertion, keep windows closed during peaks and use a well-fitted mask outdoors.";
+ last="PM2.5 "+p+" ug/m3 = "+c+"; "+(p/5).toFixed(1)+"x WHO annual guideline (5); "+(p/15).toFixed(1)+"x WHO 24-hour guideline (15). Dengue environmental suitability "+s+"/100 ("+l+") from temp "+t+"C, humidity "+h+"%, rain 7d "+r+"mm, stored water "+w+".";
+ $("lout").textContent="Air: "+c+" ("+(p/5).toFixed(1)+"× WHO annual, "+(p/15).toFixed(1)+"× WHO 24-hour). "+adv+"\nDengue environmental suitability: "+s+"/100 ("+l+"). "+(t!=null&&t<15?"Cold temperatures slow mosquito development, so this is low season for breeding, though stored water still matters. ":"")+(h==null||r==null?"Add humidity and rainfall for a fuller score. ":"")+"This is a rule, not an infection probability.";$("laiout").textContent=""};
+$("lai").onclick=async()=>{if(!last)$("lcalc").click();if(!last||!await need($("laerr")))return;$("lai").disabled=true;$("laiout").textContent=last+(REAL?"\n\n(Refining with AI…)":"");
+ try{const r=await sample(SNAP+"\n\nUser readings and rule results: "+last+(csvNote?"\nSeries: "+csvNote:"")+"\n\nWrite a very short analysis (under 50 words, 3 sentences) for a Kathmandu resident: how their reading compares with the snapshot, what it means for air and dengue risk, and one practical step. Plain text, no headings. Do not diagnose; be honest that dengue suitability is a rough rule.",{modelTier:"quick",cache:false,onText:({text})=>{$("laiout").textContent=text}});if(r&&r.text)$("laiout").textContent=r.text}catch(e){$("laiout").textContent=last;why(e,$("laerr"))}finally{$("lai").disabled=false}};
+let csvNote="";
+$("lcsvgo").onclick=()=>{const v=$("lcsv").value.split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>parseFloat(l.split(/[,;\t]/).pop())).filter(x=>!isNaN(x)&&x>=0);
+ if(v.length<2){$("lcsvout").textContent="Add at least two values.";return}
+ const m=v.reduce((a,b)=>a+b,0)/v.length,k=Math.max(1,Math.floor(v.length/3)),f=v.slice(0,k).reduce((a,b)=>a+b,0)/k,e=v.slice(-k).reduce((a,b)=>a+b,0)/k,d=v.filter(x=>x>15).length,u=v.filter(x=>x>35.4).length;
+ csvNote=v.length+" values, mean "+m.toFixed(1)+", max "+Math.max(...v)+", "+d+" above WHO 24-hour guideline, "+u+" above 35.4, trend "+(e>f*1.1?"rising":e<f*.9?"falling":"flat");
+ $("lcsvout").textContent=v.length+" values · mean "+m.toFixed(1)+" µg/m³ ("+cat(m)+") · max "+Math.max(...v)+" · "+d+" of "+v.length+" above the WHO 24-hour guideline · "+u+" in unhealthy-for-sensitive-groups range or worse · trend "+(e>f*1.1?"rising":e<f*.9?"falling":"flat")+". Press Explain with AI to include this in the analysis."};
+const hist=[];
+["Why is Kathmandu so polluted in winter?","Which province has the most dengue?","Can a photo prove who is polluting?","Which mask should I wear?","What are dengue warning signs?","How do I stop mosquitoes breeding?"].forEach(q=>{const b=document.createElement("button");b.className="alt";b.textContent=q;b.onclick=()=>ask(q);$("chips").appendChild(b)});
+function add(c,t){const d=document.createElement("div");d.className="m "+c;d.textContent=t;$("chat").appendChild(d);$("chat").scrollTop=1e9;return d}
+let LOCAL=null;
+async function ask(q){q=(q||"").trim();if(!q||!await need($("cerr")))return;$("q").value="";add("u",q);LOCAL=LOCAL||mkLocal();const qk=(await LOCAL("Question: "+q)).text;const a=add("a",qk+(REAL?"\n\n(Refining with AI…)":""));$("send").disabled=true;
+ try{const r=await sample("Best matching passages:\n"+qk+"\n\nReport text:\n"+FACTS().slice(0,6000)+"\n\nRules: answer ONLY from the report text in under 40 words, plain text, cite reference numbers like [1] where given. If it does not cover the question, say the report does not say. Never diagnose. Reply in the language of the question.\n\nEarlier:\n"+hist.slice(-6).join("\n")+"\n\nQuestion: "+q,{modelTier:"quick",cache:false,onText:({text})=>{a.textContent=text;$("chat").scrollTop=1e9}});if(r.text)a.textContent=r.text;hist.push("Q: "+q,"A: "+(r.text||a.textContent))}
+ catch(e){a.textContent=qk;why(e,$("cerr"))}finally{$("send").disabled=false}}
+$("send").onclick=()=>ask($("q").value);$("q").addEventListener("keydown",e=>{if(e.key==="Enter")ask($("q").value)});
+</script></body></html>
